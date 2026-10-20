@@ -3,11 +3,24 @@
 Este projeto realiza a extração de dados de uma API REST ([DummyJSON](https://dummyjson.com/)) e faz a carga bruta no Google BigQuery utilizando Python.
 
 ## 🛠️ Tecnologias Utilizadas
-* **Linguagem:** Python 3.12+
-* **Data Warehouse:** Google BigQuery
-* **CLI / Autenticação:** Google Cloud SDK (`gcloud`)
-* **Bibliotecas Principais:** `pandas`, `requests`, `google-cloud-bigquery`, `db-dtypes`
-* **Versionamento:** Git & GitHub
+- **Linguagens:** Python 3.12+ (Ingestão) & SQL (Transformação dbt)
+- **Data Warehouse:** Google BigQuery
+- **Transformação:** dbt
+- **CLI / Autenticação:** Google Cloud SDK (`gcloud`)
+- **Bibliotecas Principais:** `pandas`, `requests`, `google-cloud-bigquery`, `db-dtypes`
+- **Versionamento:** Git & GitHub
+
+## 📂 Estrutura do Repositório
+elt_dummyjson/
+├── extract_api.py         # Pipeline de Ingestão em Python
+├── requirements.txt       # Dependências do projeto Python & dbt
+├── README.md              # Documentação do projeto
+└── dbt_transforms/        # Projeto dbt Core (Transformações SQL)
+    ├── dbt_project.yml
+    ├── models/
+    │   ├── staging/       # Limpeza e tipagem dos dados brutos
+    │   └── marts/         # Tabelas Fato e Dimensões (Kimball)
+    └── tests/             # Testes de qualidade de dados
 
 ## 🚀 Estrutura da Ingestão
 O script `extract_api.py` realiza os seguintes passos:
@@ -19,7 +32,7 @@ O script `extract_api.py` realiza os seguintes passos:
    * `raw_carts_items`
    * `raw_users`
 
-## ⚙️ Como Executar o Projeto
+## ⚙️ Como Executar o Projeto (Python)
 
 ### 1. Pré-requisitos
 * Ter o **Google Cloud CLI (`gcloud`)** instalado na máquina. [(Instruções de instalação da GCP)](https://cloud.google.com/sdk/docs/install)

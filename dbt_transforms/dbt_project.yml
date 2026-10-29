@@ -1,6 +1,6 @@
-name: jaffle_shop
+name: dummyjson
 
-profile: jaffle_shop
+profile:  dummyjson
 
 seed-paths: ["seeds"]
 model-paths: ["models"]
@@ -9,15 +9,8 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-seeds:
-  # Builds seeds into '<your_schema_name>_raw'
-  jaffle_shop:
-    +schema: raw
-
 models:
-  jaffle_shop:
-    +static_analysis: strict
-    # Materialize staging models as views, and marts as tables
+  dummyjson:
     staging:
       +materialized: view
     marts:

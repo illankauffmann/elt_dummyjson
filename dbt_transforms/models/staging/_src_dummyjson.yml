@@ -1,0 +1,26 @@
+sources:
+  - name: dummyjson
+    description: Raw data extracted from dummyjson API with Python script and loaded into BigQuery
+    database: project-0a44a85e-57b4-45af-830
+    schema: dados_brutos
+    tables:
+      - name: raw_carts
+        description: Raw carts data
+        columns:
+          - name: id
+            description: primary key
+            data_tests:
+              - unique
+              - not_null
+      - name: raw_carts_items
+        description: Raw carts items data
+        columns:
+          - name: id
+            description: primary key
+            data_tests:
+              - unique
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dummyjson', 'raw_carts')
+                    field: id

@@ -12,8 +12,9 @@ Este projeto realiza a extração de dados de uma API REST ([DummyJSON](https://
 
 ## 📂 Estrutura do Repositório
 elt_dummyjson/
-├── extract_api.py         # Pipeline de Ingestão em Python
-├── requirements.txt       # Dependências do projeto Python & dbt
+├── elt_pipeline/          # Pipeline de Ingestão em Python
+│   ├── extract_api.py     # Script de extração da API
+│   └── requirements.txt   # Dependências do projeto Python & dbt
 ├── README.md              # Documentação do projeto
 └── dbt_transforms/        # Projeto dbt Core (Transformações SQL)
     ├── dbt_project.yml

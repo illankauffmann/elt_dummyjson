@@ -9,7 +9,7 @@ renamed as (
     select
     id as cart_id,
     userId as user_id,
-    total as total,
+    total,
     discountedTotal as discounted_total,
     totalProducts as total_products,
     totalQuantity as total_quantity

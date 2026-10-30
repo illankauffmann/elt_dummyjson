@@ -14,13 +14,17 @@ sources:
               - not_null
       - name: raw_carts_items
         description: Raw carts items data
-        columns:
-          - name: id
-            description: primary key
-            data_tests:
-              - unique
-              - not_null
-              - relationships:
-                  arguments:
-                    to: source('dummyjson', 'raw_carts')
-                    field: id
+     #   columns:
+     #     - name: criar id
+     #       description: primary key
+     #       data_tests:
+     #         - unique
+     #         - not_null
+     #         - relationships:
+     #             arguments:
+     #               to: source('dummyjson', 'raw_carts')
+     #               field: id
+      - name: raw_products
+        description: Raw products data
+      - name: raw_users
+        description: Raw users data

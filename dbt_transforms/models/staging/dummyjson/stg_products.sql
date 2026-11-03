@@ -30,9 +30,9 @@ renamed as (
         returnpolicy as return_policy,
         minimumorderquantity as minimum_order_quantity,
         meta.barcode as barcode,
-        meta.createdAt as created_at,
+        cast(meta.createdAt AS timestamp) as created_at,
         meta.qrCode as qr_code,
-        meta.updatedAt as updated_at,
+        cast(meta.updatedAt AS timestamp) as updated_at,
         images,
         thumbnail
 

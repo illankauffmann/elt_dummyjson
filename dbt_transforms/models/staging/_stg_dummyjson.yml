@@ -1,1 +1,424 @@
+version: 2
+
+models:
+  - name: stg_carts_items
+    description: ""
+    columns:
+      - name: cart_item_id
+        data_type: string
+        description: ""
+
+      - name: product_id
+        data_type: int64
+        description: ""
+
+      - name: title
+        data_type: string
+        description: ""
+
+      - name: price
+        data_type: float64
+        description: ""
+
+      - name: quantity
+        data_type: int64
+        description: ""
+
+      - name: total
+        data_type: float64
+        description: ""
+
+      - name: discount_percentage
+        data_type: float64
+        description: ""
+
+      - name: discounted_total
+        data_type: float64
+        description: ""
+
+      - name: thumbnail
+        data_type: string
+        description: ""
+
+      - name: cart_id
+        data_type: int64
+        description: ""
+
+      - name: user_id
+        data_type: int64
+        description: ""
+
+  - name: stg_carts
+    description: ""
+    columns:
+      - name: cart_id
+        data_type: int64
+        description: ""
+
+      - name: user_id
+        data_type: int64
+        description: ""
+
+      - name: total
+        data_type: float64
+        description: ""
+
+      - name: discounted_total
+        data_type: float64
+        description: ""
+
+      - name: total_products
+        data_type: int64
+        description: ""
+
+      - name: total_quantity
+        data_type: int64
+        description: ""
+
+  - name: stg_products
+    description: ""
+    columns:
+      - name: product_id
+        data_type: int64
+        description: ""
+
+      - name: title
+        data_type: string
+        description: ""
+
+      - name: description
+        data_type: string
+        description: ""
+
+      - name: category
+        data_type: string
+        description: ""
+
+      - name: price
+        data_type: float64
+        description: ""
+
+      - name: discount_percentage
+        data_type: float64
+        description: ""
+
+      - name: rating
+        data_type: float64
+        description: ""
+
+      - name: stock
+        data_type: int64
+        description: ""
+
+      - name: tags
+        data_type: array<string>
+        description: ""
+
+      - name: brand
+        data_type: string
+        description: ""
+
+      - name: sku
+        data_type: string
+        description: ""
+
+      - name: weight
+        data_type: int64
+        description: ""
+
+      - name: depth
+        data_type: float64
+        description: ""
+
+      - name: width
+        data_type: float64
+        description: ""
+
+      - name: height
+        data_type: float64
+        description: ""
+
+      - name: warranty_information
+        data_type: string
+        description: ""
+
+      - name: shipping_information
+        data_type: string
+        description: ""
+
+      - name: availability_status
+        data_type: string
+        description: ""
+
+      - name: reviews
+        data_type: array
+        description: ""
+
+      - name: reviews.rating
+        data_type: int64
+        description: ""
+
+      - name: reviews.comment
+        data_type: string
+        description: ""
+
+      - name: reviews.date
+        data_type: string
+        description: ""
+
+      - name: reviews.reviewername
+        data_type: string
+        description: ""
+
+      - name: reviews.revieweremail
+        data_type: string
+        description: ""
+
+      - name: return_policy
+        data_type: string
+        description: ""
+
+      - name: minimum_order_quantity
+        data_type: int64
+        description: ""
+
+      - name: barcode
+        data_type: string
+        description: ""
+
+      - name: created_at
+        data_type: timestamp
+        description: ""
+
+      - name: qr_code
+        data_type: string
+        description: ""
+
+      - name: updated_at
+        data_type: timestamp
+        description: ""
+
+      - name: images
+        data_type: array<string>
+        description: ""
+
+      - name: thumbnail
+        data_type: string
+        description: ""
+
+  - name: stg_users
+    description: ""
+    columns:
+      - name: user_id
+        data_type: int64
+        description: ""
+
+      - name: first_name
+        data_type: string
+        description: ""
+
+      - name: last_name
+        data_type: string
+        description: ""
+
+      - name: maiden_name
+        data_type: string
+        description: ""
+
+      - name: age
+        data_type: int64
+        description: ""
+
+      - name: gender
+        data_type: string
+        description: ""
+
+      - name: email
+        data_type: string
+        description: ""
+
+      - name: phone
+        data_type: string
+        description: ""
+
+      - name: username
+        data_type: string
+        description: ""
+
+      - name: password
+        data_type: string
+        description: ""
+
+      - name: birth_date
+        data_type: date
+        description: ""
+
+      - name: image
+        data_type: string
+        description: ""
+
+      - name: blood_group
+        data_type: string
+        description: ""
+
+      - name: height
+        data_type: float64
+        description: ""
+
+      - name: weight
+        data_type: float64
+        description: ""
+
+      - name: eyecolor
+        data_type: string
+        description: ""
+
+      - name: hair_color
+        data_type: string
+        description: ""
+
+      - name: hair_type
+        data_type: string
+        description: ""
+
+      - name: ip
+        data_type: string
+        description: ""
+
+      - name: address
+        data_type: string
+        description: ""
+
+      - name: city
+        data_type: string
+        description: ""
+
+      - name: coordinates_lat
+        data_type: float64
+        description: ""
+
+      - name: coordinates_lng
+        data_type: float64
+        description: ""
+
+      - name: country
+        data_type: string
+        description: ""
+
+      - name: postal_code
+        data_type: string
+        description: ""
+
+      - name: state
+        data_type: string
+        description: ""
+
+      - name: state_code
+        data_type: string
+        description: ""
+
+      - name: mac_address
+        data_type: string
+        description: ""
+
+      - name: university
+        data_type: string
+        description: ""
+
+      - name: bank_card_expire
+        data_type: string
+        description: ""
+
+      - name: bank_card_expire_date
+        data_type: date
+        description: ""
+
+      - name: bank_card_number
+        data_type: string
+        description: ""
+
+      - name: bank_card_type
+        data_type: string
+        description: ""
+
+      - name: bank_currency
+        data_type: string
+        description: ""
+
+      - name: bank_iban
+        data_type: string
+        description: ""
+
+      - name: company_department
+        data_type: string
+        description: ""
+
+      - name: company_name
+        data_type: string
+        description: ""
+
+      - name: company_title
+        data_type: string
+        description: ""
+
+      - name: company_address
+        data_type: string
+        description: ""
+
+      - name: company_city
+        data_type: string
+        description: ""
+
+      - name: company_state
+        data_type: string
+        description: ""
+
+      - name: company_state_code
+        data_type: string
+        description: ""
+
+      - name: company_postal_code
+        data_type: string
+        description: ""
+
+      - name: company_coordinates_lat
+        data_type: float64
+        description: ""
+
+      - name: company_coordinates_lng
+        data_type: float64
+        description: ""
+
+      - name: company_country
+        data_type: string
+        description: ""
+
+      - name: ein
+        data_type: string
+        description: ""
+
+      - name: ssn
+        data_type: string
+        description: ""
+
+      - name: user_agent
+        data_type: string
+        description: ""
+
+      - name: crypto_coin
+        data_type: string
+        description: ""
+
+      - name: crypto_wallet
+        data_type: string
+        description: ""
+
+      - name: crypto_network
+        data_type: string
+        description: ""
+
+      - name: role
+        data_type: string
+        description: ""
+
 

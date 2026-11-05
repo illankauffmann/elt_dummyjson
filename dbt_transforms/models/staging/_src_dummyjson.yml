@@ -12,19 +12,57 @@ sources:
             data_tests:
               - unique
               - not_null
+          - name: userId
+            description: foreign key to raw_users table
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dummyjson', 'raw_users')
+                    field: id
+
       - name: raw_carts_items
         description: Raw carts items data
-     #   columns:
-     #     - name: criar id
-     #       description: primary key
-     #       data_tests:
-     #         - unique
-     #         - not_null
-     #         - relationships:
-     #             arguments:
-     #               to: source('dummyjson', 'raw_carts')
-     #               field: id
+        columns:
+          - name: id
+            description: foreign key to raw_products table
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dummyjson', 'raw_products')
+                    field: id
+          - name: cart_id
+            description: foreign key to raw_carts table
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dummyjson', 'raw_carts')
+                    field: id
+          - name: cart_UserId
+            description: foreign key to raw_users table
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('dummyjson', 'raw_users')
+                    field: id
+
       - name: raw_products
         description: Raw products data
+        columns:
+          - name: id
+            description: primary key
+            data_tests:
+              - unique
+              - not_null
+
       - name: raw_users
         description: Raw users data
+        columns:
+          - name: id
+            description: primary key
+            data_tests:
+              - unique
+              - not_null

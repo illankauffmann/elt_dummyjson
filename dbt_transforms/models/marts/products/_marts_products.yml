@@ -1,0 +1,178 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: product dimension table
+    columns:
+      - name: product_id
+        data_type: integer
+        description: primary key
+        data_tests:
+              - unique
+              - not_null
+
+      - name: title
+        data_type: string
+        description: ""
+
+      - name: description
+        data_type: string
+        description: ""
+
+      - name: category
+        data_type: string
+        description: ""
+
+      - name: price
+        data_type: float
+        description: ""
+
+      - name: discount_percentage
+        data_type: float
+        description: ""
+
+      - name: sale_price
+        data_type: float
+        description: ""
+
+      - name: rating
+        data_type: float
+        description: ""
+
+      - name: stock
+        data_type: integer
+        description: ""
+
+      - name: tags
+        data_type: array<string>
+        description: ""
+
+      - name: brand
+        data_type: string
+        description: ""
+
+      - name: sku
+        data_type: string
+        description: ""
+
+      - name: weight
+        data_type: integer
+        description: ""
+
+      - name: depth
+        data_type: float
+        description: ""
+
+      - name: width
+        data_type: float
+        description: ""
+
+      - name: height
+        data_type: float
+        description: ""
+
+      - name: warranty_information
+        data_type: string
+        description: ""
+
+      - name: shipping_information
+        data_type: string
+        description: ""
+
+      - name: availability_status
+        data_type: string
+        description: ""
+
+      - name: return_policy
+        data_type: string
+        description: ""
+
+      - name: minimum_order_quantity
+        data_type: integer
+        description: ""
+
+      - name: barcode
+        data_type: string
+        description: ""
+
+      - name: created_at
+        data_type: timestamp
+        description: ""
+
+      - name: qr_code
+        data_type: string
+        description: ""
+
+      - name: updated_at
+        data_type: timestamp
+        description: ""
+
+      - name: images
+        data_type: array<string>
+        description: ""
+
+      - name: thumbnail
+        data_type: string
+        description: ""
+
+      - name: product_full_revenue
+        data_type: float
+        description: ""
+
+      - name: product_discounted_revenue
+        data_type: float
+        description: ""
+
+      - name: product_orders_quantity
+        data_type: integer
+        description: ""
+
+      - name: product_orders_carts
+        data_type: integer
+        description: ""
+
+  - name: fct_products_reviews
+    description: products reviews fact table
+    columns:
+      - name: product_review_id
+        data_type: string
+        description: primary key
+        data_tests:
+              - unique
+              - not_null
+
+      - name: product_id
+        data_type: integer
+        description: foreign key to dim_products table
+        data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('dim_products')
+                    field: product_id
+
+      - name: rating
+        data_type: integer
+        description: ""
+
+      - name: comment
+        data_type: string
+        description: ""
+
+      - name: review_date
+        data_type: timestamp
+        description: ""
+
+      - name: reviewer_name
+        data_type: string
+        description: ""
+
+      - name: reviewer_email
+        data_type: string
+        description: foreign key to dim_users table
+        data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('dim_users')
+                    field: email

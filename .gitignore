@@ -1,3 +1,4 @@
 venv/
 __pycache__/
-*.logproject-0a44a85e-57b4-45af-830-0cd4c6fae6b7.json
+*.log
+*.json

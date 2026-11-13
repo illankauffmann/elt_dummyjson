@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: fct_carts_items
+    description: carts items fact table
+    columns:
+      - name: cart_item_id
+        data_type: string
+        description: primary key
+        data_tests:
+              - unique
+              - not_null
+
+      - name: product_id
+        data_type: integer
+        description: foreign key to dim_products table
+        data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('dim_products')
+                    field: product_id
+
+      - name: title
+        data_type: string
+        description: ""
+
+      - name: price
+        data_type: float
+        description: ""
+
+      - name: quantity
+        data_type: integer
+        description: ""
+
+      - name: total
+        data_type: float
+        description: ""
+
+      - name: discount_percentage
+        data_type: float
+        description: ""
+
+      - name: discount
+        data_type: float
+        description: ""
+
+      - name: discounted_total
+        data_type: float
+        description: ""
+
+      - name: thumbnail
+        data_type: string
+        description: ""
+
+      - name: cart_id
+        data_type: integer
+        description: foreign key to fct_carts table
+        data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('fct_carts')
+                    field: cart_id
+
+      - name: user_id
+        data_type: integer
+        description: foreign key to dim_users table
+        data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('dim_users')
+                    field: user_id
+
+  - name: fct_carts
+    description: carts fact table
+    columns:
+      - name: cart_id
+        data_type: integer
+        description: primary key
+        data_tests:
+              - unique
+              - not_null
+
+      - name: user_id
+        data_type: integer
+        description: foreign key to dim_users table
+        data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('dim_users')
+                    field: user_id
+
+      - name: total
+        data_type: float
+        description: ""
+
+      - name: discounted_total
+        data_type: float
+        description: ""
+
+      - name: discount
+        data_type: float
+        description: ""
+
+      - name: discount_percentage
+        data_type: float
+        description: ""
+
+      - name: total_products
+        data_type: integer
+        description: ""
+
+      - name: total_quantity
+        data_type: integer
+        description: ""

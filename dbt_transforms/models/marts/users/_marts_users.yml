@@ -11,23 +11,23 @@ models:
 
       - name: first_name
         data_type: string
-        description: ""
+        description: The user's given name from the source profile.
 
       - name: last_name
         data_type: string
-        description: ""
+        description: The user's family name from the source profile.
 
       - name: maiden_name
         data_type: string
-        description: ""
+        description: The maiden name recorded in the source user profile.
 
       - name: age
         data_type: integer
-        description: ""
+        description: The user's age in years as reported by the source.
 
       - name: gender
         data_type: string
-        description: ""
+        description: The gender value reported in the source user profile.
 
       - name: email
         data_type: string
@@ -38,196 +38,196 @@ models:
 
       - name: phone
         data_type: string
-        description: ""
+        description: The phone number recorded for the user in the source profile.
 
       - name: username
         data_type: string
-        description: ""
+        description: The account username recorded in the source profile.
 
       - name: password
         data_type: string
-        description: ""
+        description: The password value present in the source user record.
 
       - name: birth_date
         data_type: date
-        description: ""
+        description: The user's birth date, parsed from the source birthdate value.
 
       - name: image
         data_type: string
-        description: ""
+        description: URL of the user profile image supplied by the source.
 
       - name: blood_group
         data_type: string
-        description: ""
+        description: The blood group recorded in the source user profile.
 
       - name: height
         data_type: float
-        description: ""
+        description: The user height value supplied by the source; the source does not specify a unit in this model.
 
       - name: weight
         data_type: float
-        description: ""
+        description: The user weight value supplied by the source; the source does not specify a unit in this model.
 
       - name: eyecolor
         data_type: string
-        description: ""
+        description: The eye color recorded in the source user profile.
 
       - name: hair_color
         data_type: string
-        description: ""
+        description: The hair color recorded in the source user profile.
 
       - name: hair_type
         data_type: string
-        description: ""
+        description: The hair type recorded in the source user profile.
 
       - name: ip
         data_type: string
-        description: ""
+        description: The IP address associated with the user in the source profile.
 
       - name: address
         data_type: string
-        description: ""
+        description: The street address recorded for the user.
 
       - name: city
         data_type: string
-        description: ""
+        description: The city in the user's address.
 
       - name: coordinates_lat
         data_type: float
-        description: ""
+        description: Latitude coordinate of the user's address.
 
       - name: coordinates_lng
         data_type: float
-        description: ""
+        description: Longitude coordinate of the user's address.
 
       - name: country
         data_type: string
-        description: ""
+        description: The country in the user's address.
 
       - name: postal_code
         data_type: string
-        description: ""
+        description: Postal code of the user's address.
 
       - name: state
         data_type: string
-        description: ""
+        description: The state or region in the user's address.
 
       - name: state_code
         data_type: string
-        description: ""
+        description: The state or region code in the user's address.
 
       - name: mac_address
         data_type: string
-        description: ""
+        description: The MAC address recorded in the source user profile.
 
       - name: university
         data_type: string
-        description: ""
+        description: The university associated with the user in the source profile.
 
       - name: bank_card_expire
         data_type: date
-        description: ""
+        description: The bank card expiration month parsed from the source value and represented as the last calendar day of that month.
 
       - name: bank_card_number
         data_type: string
-        description: ""
+        description: The bank card number recorded in the source user profile.
 
       - name: bank_card_type
         data_type: string
-        description: ""
+        description: The bank card type recorded in the source user profile.
 
       - name: bank_currency
         data_type: string
-        description: ""
+        description: The currency code associated with the user's bank details in the source profile.
 
       - name: bank_iban
         data_type: string
-        description: ""
+        description: The IBAN recorded in the source user profile.
 
       - name: company_department
         data_type: string
-        description: ""
+        description: The department of the company where the user works, as recorded in the source profile.
 
       - name: company_name
         data_type: string
-        description: ""
+        description: The company name recorded for the user.
 
       - name: company_title
         data_type: string
-        description: ""
+        description: The user's job title at the company, as recorded in the source profile.
 
       - name: company_address
         data_type: string
-        description: ""
+        description: The street address of the user's company.
 
       - name: company_city
         data_type: string
-        description: ""
+        description: The city in the user's company address.
 
       - name: company_state
         data_type: string
-        description: ""
+        description: The state or region in the user's company address.
 
       - name: company_state_code
         data_type: string
-        description: ""
+        description: The state or region code in the user's company address.
 
       - name: company_postal_code
         data_type: string
-        description: ""
+        description: Postal code of the user's company address.
 
       - name: company_coordinates_lat
         data_type: float
-        description: ""
+        description: Latitude coordinate of the user's company address.
 
       - name: company_coordinates_lng
         data_type: float
-        description: ""
+        description: Longitude coordinate of the user's company address.
 
       - name: company_country
         data_type: string
-        description: ""
+        description: The country in the user's company address.
 
       - name: ein
         data_type: string
-        description: ""
+        description: Employer identification number recorded in the source user profile.
 
       - name: ssn
         data_type: string
-        description: ""
+        description: Social Security number recorded in the source user profile.
 
       - name: user_agent
         data_type: string
-        description: ""
+        description: The browser or client user-agent string recorded in the source profile.
 
       - name: crypto_coin
         data_type: string
-        description: ""
+        description: The cryptocurrency name recorded in the user's source crypto details.
 
       - name: crypto_wallet
         data_type: string
-        description: ""
+        description: The cryptocurrency wallet address recorded in the user's source profile.
 
       - name: crypto_network
         data_type: string
-        description: ""
+        description: The blockchain network recorded in the user's source crypto details.
 
       - name: role
         data_type: string
-        description: ""
+        description: The account role assigned to the user in the source profile.
 
       - name: total_value_user
         data_type: float
-        description: ""
+        description: Sum of the source total amounts for all carts associated with this user.
 
       - name: discounted_total_value_user
         data_type: float
-        description: ""
+        description: Sum of the discounted cart totals for all carts associated with this user.
 
       - name: total_quantity_user
         data_type: integer
-        description: ""
+        description: Sum of total item quantities across all carts associated with this user.
 
       - name: total_carts_user
         data_type: integer
-        description: ""
+        description: Count of distinct carts associated with this user.

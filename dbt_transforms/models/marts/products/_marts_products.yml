@@ -13,123 +13,123 @@ models:
 
       - name: title
         data_type: string
-        description: ""
+        description: The product title supplied by the source catalog.
 
       - name: description
         data_type: string
-        description: ""
+        description: The product description supplied by the source catalog.
 
       - name: category
         data_type: string
-        description: ""
+        description: The catalog category assigned to the product.
 
       - name: price
         data_type: float
-        description: ""
+        description: The product unit price supplied by the source catalog; no currency conversion is applied.
 
       - name: discount_percentage
         data_type: float
-        description: ""
+        description: The source catalog discount percentage for the product.
 
       - name: sale_price
         data_type: float
-        description: ""
+        description: Product price after applying the source discount percentage, calculated as price multiplied by one minus the discount percentage divided by 100.
 
       - name: rating
         data_type: float
-        description: ""
+        description: Product rating supplied by the source catalog.
 
       - name: stock
         data_type: integer
-        description: ""
+        description: The available stock quantity reported by the source catalog.
 
       - name: tags
         data_type: array<string>
-        description: ""
+        description: Array of catalog tags associated with the product.
 
       - name: brand
         data_type: string
-        description: ""
+        description: The product brand supplied by the source catalog; some source records have no brand value.
 
       - name: sku
         data_type: string
-        description: ""
+        description: The stock keeping unit identifier supplied for the product.
 
       - name: weight
         data_type: integer
-        description: ""
+        description: The product weight value supplied by the source; the unit is not specified in this model.
 
       - name: depth
         data_type: float
-        description: ""
+        description: The product depth value supplied by the source; the unit is not specified in this model.
 
       - name: width
         data_type: float
-        description: ""
+        description: The product width value supplied by the source; the unit is not specified in this model.
 
       - name: height
         data_type: float
-        description: ""
+        description: The product height value supplied by the source; the unit is not specified in this model.
 
       - name: warranty_information
         data_type: string
-        description: ""
+        description: Warranty terms supplied for the product.
 
       - name: shipping_information
         data_type: string
-        description: ""
+        description: Shipping details supplied for the product.
 
       - name: availability_status
         data_type: string
-        description: ""
+        description: Source catalog availability label for the product, such as In Stock, Low Stock, or Out of Stock.
 
       - name: return_policy
         data_type: string
-        description: ""
+        description: Return policy supplied for the product.
 
       - name: minimum_order_quantity
         data_type: integer
-        description: ""
+        description: Minimum quantity that the source catalog allows for an order of this product.
 
       - name: barcode
         data_type: string
-        description: ""
+        description: Barcode identifier stored in the product metadata.
 
       - name: created_at
         data_type: timestamp
-        description: ""
+        description: Product creation timestamp parsed from the source metadata.
 
       - name: qr_code
         data_type: string
-        description: ""
+        description: QR code value stored in the product metadata.
 
       - name: updated_at
         data_type: timestamp
-        description: ""
+        description: Product update timestamp parsed from the source metadata.
 
       - name: images
         data_type: array<string>
-        description: ""
+        description: Array of image URLs supplied for the product.
 
       - name: thumbnail
         data_type: string
-        description: ""
+        description: Thumbnail image URL supplied for the product.
 
       - name: product_full_revenue
         data_type: float
-        description: ""
+        description: Sum of cart item total amounts for this product across matching cart items; remains null when the product has no matching cart items.
 
       - name: product_discounted_revenue
         data_type: float
-        description: ""
+        description: Sum of discounted cart item totals for this product across matching cart items; remains null when the product has no matching cart items.
 
       - name: product_orders_quantity
         data_type: integer
-        description: ""
+        description: Sum of quantities for this product across matching cart items; remains null when the product has no matching cart items.
 
       - name: product_orders_carts
         data_type: integer
-        description: ""
+        description: Count of distinct carts containing this product; zero when no cart item matches the product.
 
   - name: fct_products_reviews
     description: products reviews fact table
@@ -153,19 +153,19 @@ models:
 
       - name: rating
         data_type: integer
-        description: ""
+        description: Rating value assigned to the product review by its reviewer.
 
       - name: comment
         data_type: string
-        description: ""
+        description: Text of the product review supplied by the source.
 
       - name: review_date
         data_type: timestamp
-        description: ""
+        description: Timestamp of the review, cast from the source review date.
 
       - name: reviewer_name
         data_type: string
-        description: ""
+        description: Name of the reviewer as recorded in the source review.
 
       - name: reviewer_email
         data_type: string

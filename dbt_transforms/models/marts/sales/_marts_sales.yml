@@ -23,35 +23,35 @@ models:
 
       - name: title
         data_type: string
-        description: ""
+        description: The product title copied from the staging cart item record.
 
       - name: price
         data_type: float
-        description: ""
+        description: The unit price recorded for the cart item in the source data; no currency conversion is applied.
 
       - name: quantity
         data_type: integer
-        description: ""
+        description: Number of units of the product recorded on this cart item.
 
       - name: total
         data_type: float
-        description: ""
+        description: Pre-discount total amount recorded for the cart item in the source data.
 
       - name: discount_percentage
         data_type: float
-        description: ""
+        description: Discount percentage recorded for the cart item in the source data.
 
       - name: discount
         data_type: float
-        description: ""
+        description: Cart item discount amount, calculated as total minus discounted_total and rounded to two decimal places.
 
       - name: discounted_total
         data_type: float
-        description: ""
+        description: Post-discount total amount recorded for the cart item in the source data.
 
       - name: thumbnail
         data_type: string
-        description: ""
+        description: Product thumbnail URL recorded on the cart item.
 
       - name: cart_id
         data_type: integer
@@ -95,24 +95,24 @@ models:
 
       - name: total
         data_type: float
-        description: ""
+        description: Pre-discount total amount recorded for the cart in the source data.
 
       - name: discounted_total
         data_type: float
-        description: ""
+        description: Post-discount total amount recorded for the cart in the source data.
 
       - name: discount
         data_type: float
-        description: ""
+        description: Cart discount amount, calculated as total minus discounted_total and rounded to two decimal places.
 
       - name: discount_percentage
         data_type: float
-        description: ""
+        description: Cart discount rate, calculated as (1 minus discounted_total divided by total) times 100 and rounded to two decimal places.
 
       - name: total_products
         data_type: integer
-        description: ""
+        description: Count of cart item rows for the cart, matching the source-reported total_products value in all 208 carts currently loaded.
 
       - name: total_quantity
         data_type: integer
-        description: ""
+        description: Total number of product units recorded in the cart by the source.

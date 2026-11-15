@@ -14,7 +14,7 @@ final as (
         p.category,
         p.price,
         p.discount_percentage,
-        p.price * (1 - p.discount_percentage / 100) as sale_price,
+        round(p.price * (1 - p.discount_percentage / 100), 2) as sale_price,
         p.rating,
         p.stock,
         p.tags,

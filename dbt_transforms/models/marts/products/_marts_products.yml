@@ -24,20 +24,20 @@ models:
         description: The catalog category assigned to the product.
 
       - name: price
-        data_type: float
-        description: The product unit price supplied by the source catalog; no currency conversion is applied.
+        data_type: numeric
+        description: The product unit price, normalized to a monetary value with two decimal places.
 
       - name: discount_percentage
-        data_type: float
-        description: The source catalog discount percentage for the product.
+        data_type: numeric
+        description: The source catalog discount percentage, rounded to two decimal places.
 
       - name: sale_price
-        data_type: float
-        description: Product price after applying the source discount percentage, calculated as price multiplied by one minus the discount percentage divided by 100.
+        data_type: numeric
+        description: Product price after applying the source discount percentage, rounded to two decimal places.
 
       - name: rating
-        data_type: float
-        description: Product rating supplied by the source catalog.
+        data_type: numeric
+        description: Product rating supplied by the source catalog, rounded to two decimal places.
 
       - name: stock
         data_type: integer
@@ -60,16 +60,16 @@ models:
         description: The product weight value supplied by the source; the unit is not specified in this model.
 
       - name: depth
-        data_type: float
-        description: The product depth value supplied by the source; the unit is not specified in this model.
+        data_type: numeric
+        description: The product depth value, rounded to two decimal places; the source does not specify a unit in this model.
 
       - name: width
-        data_type: float
-        description: The product width value supplied by the source; the unit is not specified in this model.
+        data_type: numeric
+        description: The product width value, rounded to two decimal places; the source does not specify a unit in this model.
 
       - name: height
-        data_type: float
-        description: The product height value supplied by the source; the unit is not specified in this model.
+        data_type: numeric
+        description: The product height value, rounded to two decimal places; the source does not specify a unit in this model.
 
       - name: warranty_information
         data_type: string
@@ -116,11 +116,11 @@ models:
         description: Thumbnail image URL supplied for the product.
 
       - name: product_full_revenue
-        data_type: float
+        data_type: numeric
         description: Sum of cart item total amounts for this product across matching cart items; remains null when the product has no matching cart items.
 
       - name: product_discounted_revenue
-        data_type: float
+        data_type: numeric
         description: Sum of discounted cart item totals for this product across matching cart items; remains null when the product has no matching cart items.
 
       - name: product_orders_quantity

@@ -26,27 +26,27 @@ models:
         description: The product title copied from the staging cart item record.
 
       - name: price
-        data_type: float
-        description: The unit price recorded for the cart item in the source data; no currency conversion is applied.
+        data_type: numeric
+        description: The unit price recorded for the cart item, normalized to two decimal places.
 
       - name: quantity
         data_type: integer
         description: Number of units of the product recorded on this cart item.
 
       - name: total
-        data_type: float
+        data_type: numeric
         description: Pre-discount total amount recorded for the cart item in the source data.
 
       - name: discount_percentage
-        data_type: float
+        data_type: numeric
         description: Discount percentage recorded for the cart item in the source data.
 
       - name: discount
-        data_type: float
+        data_type: numeric
         description: Cart item discount amount, calculated as total minus discounted_total and rounded to two decimal places.
 
       - name: discounted_total
-        data_type: float
+        data_type: numeric
         description: Post-discount total amount recorded for the cart item in the source data.
 
       - name: thumbnail
@@ -94,19 +94,19 @@ models:
                     field: user_id
 
       - name: total
-        data_type: float
+        data_type: numeric
         description: Pre-discount total amount recorded for the cart in the source data.
 
       - name: discounted_total
-        data_type: float
+        data_type: numeric
         description: Post-discount total amount recorded for the cart in the source data.
 
       - name: discount
-        data_type: float
+        data_type: numeric
         description: Cart discount amount, calculated as total minus discounted_total and rounded to two decimal places.
 
       - name: discount_percentage
-        data_type: float
+        data_type: numeric
         description: Cart discount rate, calculated as (1 minus discounted_total divided by total) times 100 and rounded to two decimal places.
 
       - name: total_products

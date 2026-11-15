@@ -61,12 +61,12 @@ models:
         description: The blood group recorded in the source user profile.
 
       - name: height
-        data_type: float
-        description: The user height value supplied by the source; the source does not specify a unit in this model.
+        data_type: numeric
+        description: The user height value, rounded to two decimal places; the source does not specify a unit in this model.
 
       - name: weight
-        data_type: float
-        description: The user weight value supplied by the source; the source does not specify a unit in this model.
+        data_type: numeric
+        description: The user weight value, rounded to two decimal places; the source does not specify a unit in this model.
 
       - name: eyecolor
         data_type: string
@@ -217,11 +217,11 @@ models:
         description: The account role assigned to the user in the source profile.
 
       - name: total_value_user
-        data_type: float
+        data_type: numeric
         description: Sum of the source total amounts for all carts associated with this user.
 
       - name: discounted_total_value_user
-        data_type: float
+        data_type: numeric
         description: Sum of the discounted cart totals for all carts associated with this user.
 
       - name: total_quantity_user

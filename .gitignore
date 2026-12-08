@@ -3,3 +3,7 @@ __pycache__/
 *.log
 *.json
 logs/
+dbt_transforms/target/
+dbt_transforms/dbt_packages/
+dbt_transforms/dbt_internal_packages/
+dbt_transforms/.env

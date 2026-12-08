@@ -1,51 +1,101 @@
-# Pipeline de Ingestão de Dados (ELT) - DummyJSON para o BigQuery
+# ELT Data Ingestion Pipeline: DummyJSON to BigQuery
 
-Este projeto realiza a extração de dados de uma API REST ([DummyJSON](https://dummyjson.com/)) e faz a carga bruta no Google BigQuery utilizando Python.
+This project extracts data from the [DummyJSON](https://dummyjson.com/) REST API and loads raw data into Google BigQuery using Python. dbt is used to transform the raw data into staging and mart models.
 
-## 🛠️ Tecnologias Utilizadas
-- **Linguagens:** Python 3.12+ (Ingestão) & SQL (Transformação dbt)
-- **Data Warehouse:** Google BigQuery
-- **Transformação:** dbt
-- **CLI / Autenticação:** Google Cloud SDK (`gcloud`)
-- **Bibliotecas Principais:** `pandas`, `requests`, `google-cloud-bigquery`, `db-dtypes`
-- **Versionamento:** Git & GitHub
+## Technologies
 
-## 📂 Estrutura do Repositório
+- **Languages:** Python 3.12+ for ingestion and SQL for dbt transformations
+- **Data warehouse:** Google BigQuery
+- **Transformation:** dbt Core
+- **Authentication:** Google Cloud CLI (`gcloud`)
+- **Main Python libraries:** `pandas`, `requests`, `google-cloud-bigquery`, and `db-dtypes`
+- **Version control:** Git and GitHub
+
+## Repository structure
+
+```text
 elt_dummyjson/
-├── elt_pipeline/          # Pipeline de Ingestão em Python
-│   ├── extract_api.py     # Script de extração da API
-│   └── requirements.txt   # Dependências do projeto Python & dbt
-├── README.md              # Documentação do projeto
-└── dbt_transforms/        # Projeto dbt Core (Transformações SQL)
-    ├── dbt_project.yml
-    ├── models/
-    │   ├── staging/       # Limpeza e tipagem dos dados brutos
-    │   └── marts/         # Tabelas Fato e Dimensões (Kimball)
-    └── tests/             # Testes de qualidade de dados
+├── elt_pipeline/
+│   ├── extract_api.py       # DummyJSON extraction and BigQuery load script
+│   └── requirements.txt     # Python dependencies
+├── dbt_transforms/          # dbt Core transformation project
+│   ├── dbt_project.yml
+│   ├── macros/
+│   ├── models/
+│   │   ├── staging/         # Raw-data cleaning and type casting
+│   │   └── marts/           # Fact and dimension tables
+│   └── tests/               # Data-quality tests
+├── .gitignore
+└── README.md
+```
 
-## 🚀 Estrutura da Ingestão
-O script `extract_api.py` realiza os seguintes passos:
-1. Extração paginada dos endpoints: `/products`, `/carts` e `/users`.
-2. Normalização de dados aninhados (`carts_items`) via Pandas.
-3. Carga idempotente (`WRITE_TRUNCATE`) nas tabelas do dataset `dados_brutos` no BigQuery:
-   * `raw_products`
-   * `raw_carts`
-   * `raw_carts_items`
-   * `raw_users`
+## Ingestion pipeline
 
-## ⚙️ Como Executar o Projeto (Python)
+The `extract_api.py` script performs the following steps:
 
-### 1. Pré-requisitos
-* Ter o **Google Cloud CLI (`gcloud`)** instalado na máquina. [(Instruções de instalação da GCP)](https://cloud.google.com/sdk/docs/install)
-* Ter acesso a um projeto ativo no Google Cloud Platform com a API do BigQuery habilitada.
+1. Retrieves paginated data from the `/products`, `/carts`, and `/users` endpoints.
+2. Normalizes nested cart product data into the `cart_items` DataFrame using pandas.
+3. Loads the data into the `dados_brutos` BigQuery dataset. The `WRITE_TRUNCATE` load mode replaces existing table contents.
 
-### 2. Configuração do Ambiente Python
-No terminal, clone o repositório, crie e ative o ambiente virtual:
+The pipeline creates or replaces these tables:
+
+- `raw_products`
+- `raw_carts`
+- `raw_carts_items`
+- `raw_users`
+
+## Run the ingestion pipeline
+
+### Prerequisites
+
+- Python 3.12 or later
+- [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
+- Access to a Google Cloud project with the BigQuery API enabled
+- Permission to write to the `dados_brutos` dataset
+
+### Setup
+
+Clone the repository, create a virtual environment, and install the Python dependencies:
 
 ```bash
-# Criar e ativar o venv (Git Bash no Windows)
 python -m venv venv
+```
+
+Activate the virtual environment:
+
+```bash
+# Git Bash on Windows
 source venv/Scripts/activate
 
-# Instalar dependências
-pip install -r requirements.txt
+# PowerShell on Windows
+.\venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```bash
+pip install -r elt_pipeline/requirements.txt
+```
+
+Authenticate with Google Cloud:
+
+```bash
+gcloud auth application-default login
+```
+
+Before running the script, update `project_id` and `dataset_id` in `elt_pipeline/extract_api.py` for your Google Cloud environment if needed.
+
+Run the pipeline from the repository root:
+
+```bash
+python elt_pipeline/extract_api.py
+```
+
+## dbt transformations
+
+The dbt project is located in `dbt_transforms`. Configure the `dummyjson` profile in your `~/.dbt/profiles.yml`, then run:
+
+```bash
+cd dbt_transforms
+dbt build
+```
